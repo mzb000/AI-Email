@@ -24,7 +24,7 @@ def _get_bool(env_key: str, default: bool) -> bool:
 
 
 EMAIL = os.getenv("EMAIL_ADDRESS", "mzoraofficial@gmail.com")
-PASSWORD = os.getenv("EMAIL_APP_PASSWORD", "dkff muxa shsn zpfa")
+PASSWORD = os.getenv("EMAIL_APP_PASSWORD", "")
 
 SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))

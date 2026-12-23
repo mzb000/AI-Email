@@ -191,10 +191,10 @@ _run_migrations()
 # ── Owner account seeding ─────────────────────────────────────────────────────
 
 OWNER_EMAIL          = "mzoraofficial@gmail.com"
-OWNER_PASSWORD       = "zabi12345"
+OWNER_PASSWORD       = os.getenv("OWNER_PASSWORD", "")
 OWNER_NAME           = "Zabiullah"
 OWNER_GMAIL_ADDRESS  = "mzoraofficial@gmail.com"
-OWNER_GMAIL_APP_PW   = "sirq iaem echn ynid"
+OWNER_GMAIL_APP_PW   = os.getenv("EMAIL_APP_PASSWORD", "")
 
 
 def seed_owner_account() -> None:
@@ -206,6 +206,8 @@ def seed_owner_account() -> None:
     try:
         existing = db.query(User).filter(User.email == OWNER_EMAIL).first()
         if not existing:
+            if not OWNER_PASSWORD:
+                return  # set OWNER_PASSWORD in the environment to create the owner account
             owner = User(
                 name=OWNER_NAME,
                 email=OWNER_EMAIL,
@@ -217,7 +219,7 @@ def seed_owner_account() -> None:
             )
             db.add(owner)
             db.commit()
-        else:
+        elif OWNER_GMAIL_APP_PW:
             # Always keep Gmail credentials in sync with this file
             existing.gmail_address    = OWNER_GMAIL_ADDRESS
             existing.gmail_app_password = OWNER_GMAIL_APP_PW
